@@ -3,5 +3,5 @@
 # versions as requirements-runtime.txt and requirements-build.txt.
 -r requirements-runtime.in
 -r requirements-build.in
-httpx==0.28.1
+httpx==0.29.0
 moto[server]==5.2.5

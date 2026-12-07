@@ -22,7 +22,7 @@ cloud = [
   "joserfc==1.7.7", "authlib==1.9.5", "requests==2.34.2",
   "jsonschema==4.26.0",
 ]
-cloud-test = ["moto[server]==5.2.5", "httpx==0.28.1"]
+cloud-test = ["moto[server]==5.2.5", "httpx==0.29.0"]
 
 [project.urls]
 Homepage = "https://vaelius.com"

@@ -1,6 +1,6 @@
 # Base: python:3.12.16-slim-trixie from the public ECR mirror of Docker Official
 # Images. The tag is informational (Dependabot reads it); the digest is what pulls.
-FROM public.ecr.aws/docker/library/python:3.12.16-slim-trixie@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b AS builder
+FROM public.ecr.aws/docker/library/python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS builder
 WORKDIR /src
 # Hash-locked build backend; --no-build-isolation stops pip fetching an unverified one.
 COPY requirements-build.txt /tmp/requirements-build.txt
@@ -9,7 +9,7 @@ COPY packages/client/ /src/client/
 COPY packages/server/ /src/server/
 RUN python -m pip wheel --no-cache-dir --no-deps --no-build-isolation --wheel-dir /wheels /src/client /src/server
 
-FROM public.ecr.aws/docker/library/python:3.12.16-slim-trixie@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+FROM public.ecr.aws/docker/library/python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
 # The base image above (rebuilt 2026-11-08) predates Debian's zlib1g security update
 # (CVE-2026-76844, CVE-2026-85091). Install exactly the fixed version from
 # trixie-security (apt verifies the archive signature). Remove this step when the

@@ -1,4 +1,4 @@
-FROM public.ecr.aws/docker/library/postgres:17.11-trixie@sha256:3b0cda93be7c8dba2ed484d19393d93845dc3dafb88973e248ba8e6d99d784e1
+FROM public.ecr.aws/docker/library/postgres:17.12-trixie@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
 
 # Build the exact upstream pgvector 0.8.6 source; no Docker Hub authentication.
 # The installed extension retains its upstream license alongside PostgreSQL's.
